@@ -26,7 +26,9 @@ export function normalizeAuthURL(rawURL: string): string {
     /^(?:buy|p\d+-buy)\.itunes\.apple\.com$/.test(url.hostname) &&
     /^\/WebObjects\/MZFinance\.woa\/wa\/authenticate\/*$/.test(url.pathname)
   ) {
-    url.pathname = '/WebObjects/MZFinance.woa/wa/authenticate/';
+    // ApplePackage (the reference client) posts to the bag endpoint verbatim
+    // and only adds the guid query; do not rewrite the path here.
+    url.pathname = '/WebObjects/MZFinance.woa/wa/authenticate';
     return url.toString();
   }
   if (url.hostname !== NATIVE_AUTH_HOST) {

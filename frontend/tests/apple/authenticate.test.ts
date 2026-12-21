@@ -50,7 +50,7 @@ describe('apple/authenticate', () => {
     const requestCall = vi.mocked(appleRequest).mock.calls[0][0];
     const endpoint = new URL(`https://${requestCall.host}${requestCall.path}`);
 
-    expect(endpoint.pathname).toBe('/WebObjects/MZFinance.woa/wa/authenticate/');
+    expect(endpoint.pathname).toBe('/WebObjects/MZFinance.woa/wa/authenticate');
     expect(endpoint.searchParams.get('guid')).toBe('aabbccddeeff');
     expect(endpoint.searchParams.getAll('guid')).toHaveLength(1);
     expect(endpoint.searchParams.get('foo')).toBe('1');
@@ -86,7 +86,7 @@ describe('apple/authenticate', () => {
       expect(appleRequest).toHaveBeenCalledTimes(2);
       expect(vi.mocked(appleRequest).mock.calls[1][0]).toMatchObject({
         host: 'p25-buy.itunes.apple.com',
-        path: '/WebObjects/MZFinance.woa/wa/authenticate/?routing=a%2Fb&guid=aabbccddeeff',
+        path: '/WebObjects/MZFinance.woa/wa/authenticate?routing=a%2Fb&guid=aabbccddeeff',
       });
     },
   );

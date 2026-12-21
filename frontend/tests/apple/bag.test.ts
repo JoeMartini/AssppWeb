@@ -23,7 +23,7 @@ describe('apple/bag', () => {
 
     const result = await fetchBag('aabbccddeeff');
 
-    expect(result.authURL).toBe('https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/authenticate/');
+    expect(result.authURL).toBe('https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/authenticate');
   });
 
   it('normalizes a native auth endpoint at the plist root to the /fast/ path', async () => {
@@ -100,12 +100,13 @@ describe('apple/bag', () => {
     });
 
     it.each(['buy.itunes.apple.com', 'p25-buy.itunes.apple.com'])(
-      'normalizes the legacy path on %s without losing opaque queries',
+      'keeps the legacy path bare on %s without losing opaque queries',
       (host) => {
         const legacy = `https://${host}/WebObjects/MZFinance.woa/wa/authenticate?routing=opaque&guid=aabbccddeeff`;
-        const normalized = `https://${host}/WebObjects/MZFinance.woa/wa/authenticate/?routing=opaque&guid=aabbccddeeff`;
-        expect(normalizeAuthURL(legacy)).toBe(normalized);
-        expect(normalizeAuthURL(normalized)).toBe(normalized);
+        const slash = `https://${host}/WebObjects/MZFinance.woa/wa/authenticate/?routing=opaque&guid=aabbccddeeff`;
+        expect(normalizeAuthURL(legacy)).toBe(legacy);
+        // The bare path is the one Apple accepts; a trailing slash answers 204/404.
+        expect(normalizeAuthURL(slash)).toBe(legacy);
       },
     );
 
